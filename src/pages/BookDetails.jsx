@@ -1,9 +1,13 @@
 import { useState } from "react";
-
 import { Link, useParams, useNavigate } from "react-router-dom";
+
+import { ArrowLeft, Pencil, Trash2 } from "lucide-react";
 
 import useBooks from "../hooks/useBooks";
 import FeedbackState from "../components/FeedbackState";
+import BookArtwork from "../components/BookArtwork";
+import StatusBadge from "../components/StatusBadge";
+import StarRating from "../components/StarRating";
 
 export default function BookDetails() {
   const { id } = useParams();
@@ -41,7 +45,10 @@ export default function BookDetails() {
 
   return (
     <main>
-      <Link to="/">← Back to library</Link>
+      <Link to="/" className="back-link">
+        <ArrowLeft size={17} aria-hidden="true" />
+        Back to library
+      </Link>
 
       <FeedbackState
         loading={loading}
@@ -51,25 +58,49 @@ export default function BookDetails() {
       >
         {book && (
           <article className="book-details">
-            <h1>{book.title}</h1>
+            <div className="book-detail-layout">
+              <BookArtwork genre={book.genre} />
 
-            <dl>
-              <dt>Author</dt>
-              <dd>{book.author}</dd>
+              <div className="book-detail-content">
+                <p className="eyebrow">{book.genre}</p>
 
-              <dt>Genre</dt>
-              <dd>{book.genre}</dd>
+                <h1>{book.title}</h1>
 
-              <dt>Reading status</dt>
-              <dd>{book.status}</dd>
+                <p className="detail-author">by {book.author}</p>
 
-              <dt>Personal rating</dt>
-              <dd>{book.rating}/5</dd>
-            </dl>
+                <div className="detail-status">
+                  <StatusBadge status={book.status} />
+                  <StarRating rating={book.rating} />
+                </div>
+
+                <dl className="detail-metadata">
+                  <div>
+                    <dt>Author</dt>
+                    <dd>{book.author}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Genre</dt>
+                    <dd>{book.genre}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Reading Status</dt>
+                    <dd>{book.status}</dd>
+                  </div>
+
+                  <div>
+                    <dt>Personal Rating</dt>
+                    <dd>{book.rating}/5</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
 
             <div className="book-actions">
               {!deleting && (
                 <Link className="primary-button" to={`/books/${book.id}/edit`}>
+                  <Pencil size={16} aria-hidden="true" />
                   Edit Book
                 </Link>
               )}
@@ -80,15 +111,17 @@ export default function BookDetails() {
                 onClick={handleDelete}
                 disabled={deleting}
               >
+                <Trash2 size={16} aria-hidden="true" />
+
                 {deleting ? "Deleting..." : "Delete Book"}
               </button>
-            </div>
 
-            {deleteError && (
-              <p className="field-error" role="alert">
-                Unable to delete book: {deleteError}
-              </p>
-            )}
+              {deleteError && (
+                <p className="field-error" role="alert">
+                  Unable to delete book: {deleteError}
+                </p>
+              )}
+            </div>
           </article>
         )}
       </FeedbackState>

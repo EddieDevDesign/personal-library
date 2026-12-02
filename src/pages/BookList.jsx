@@ -8,6 +8,8 @@ import FeedbackState from "../components/FeedbackState";
 import SearchBar from "../components/SearchBar";
 import GenreFilter from "../components/GenreFilter";
 
+import { Plus, SearchX } from "lucide-react";
+
 export default function BookList() {
   const { books, loading, error } = useBooks();
 
@@ -26,12 +28,16 @@ export default function BookList() {
     <main>
       <div className="page-heading">
         <div>
+          <p className="eyebrow">Your Personal Collection</p>
+
           <h1>My Library</h1>
+
           <p>Manage your personal book collection.</p>
         </div>
 
         <Link to="/books/new" className="primary-button">
-          + Add Book
+          <Plus size={18} aria-hidden="true" />
+          Add Book
         </Link>
       </div>
 
@@ -64,6 +70,10 @@ export default function BookList() {
 
         {filteredBooks.length === 0 ? (
           <section className="empty-results">
+            <div className="feedback-icon">
+              <SearchX size={28} aria-hidden="true" />
+            </div>
+
             <h2>No matching books</h2>
 
             <p>Try changing your search or genre filter.</p>
