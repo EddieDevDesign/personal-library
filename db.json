@@ -48,5 +48,6 @@
       "status": "Not Started",
       "rating": 3
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
