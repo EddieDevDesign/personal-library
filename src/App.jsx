@@ -1,62 +1,32 @@
-import { useEffect, useState } from "react";
-import { getBooks } from "./api/booksApi";
+import { Routes, Route } from "react-router-dom";
+
+import Navbar from "./components/Navbar";
+import BookList from "./pages/BookList";
+import BookDetails from "./pages/BookDetails";
+import AddBook from "./pages/AddBook";
+import EditBook from "./pages/EditBook";
+import ReadingSummary from "./pages/ReadingSummary";
+import NotFound from "./pages/NotFound";
 
 function App() {
-  const [books, setBooks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-
-    async function loadBooks() {
-      try {
-        const data = await getBooks();
-
-        if (active) {
-          setBooks(data);
-        }
-      } catch (err) {
-        if (active) {
-          setError(err.message);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    }
-
-    loadBooks();
-
-    return () => {
-      active = false;
-    };
-  }, []);
-
   return (
-    <main>
-      <h1>Personal Library</h1>
-      <p>Organize your books and track your reading progress.</p>
+    <>
+      <Navbar />
 
-      {loading ? (
-        <p role="status">Loading books...</p>
-      ) : error ? (
-        <p role="alert">Unable to load books: {error}</p>
-      ) : books.length === 0 ? (
-        <p>Your library is currently empty.</p>
-      ) : (
-        <ul>
-          {books.map((book) => (
-            <li key={book.id}>
-              <strong>{book.title}</strong> — {book.author}
-              {" | "}
-              {book.status}
-            </li>
-          ))}
-        </ul>
-      )}
-    </main>
+      <Routes>
+        <Route path="/" element={<BookList />} />
+
+        <Route path="/books/new" element={<AddBook />} />
+
+        <Route path="/books/:id" element={<BookDetails />} />
+
+        <Route path="/books/:id/edit" element={<EditBook />} />
+
+        <Route path="/summary" element={<ReadingSummary />} />
+
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
 
